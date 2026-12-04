@@ -598,21 +598,22 @@ export const upcomingReleaseArticles: GameArticle[] = [
     gameSlug: 'dragon-quest-monsters-4',
     slug: 'demo-transfer',
     category: 'save',
-    checkedAt: '2026-10-03',
+    checkedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
     seoTitle:
       'DQM4（ドラクエモンスターズ4）体験版の引き継ぎ方法と注意点【PC・Steam版】',
     title:
       'ドラゴンクエストモンスターズ4 体験版の引き継ぎ方法｜特典が受け取れない時の確認【PC・Steam版】',
     shortTitle: '体験版の引き継ぎ・特典',
-    targetVersion: 'Steam版・体験版・2026年10月3日時点の公式情報（発売前）',
+    targetVersion: 'Steam版・体験版・2026年12月4日時点の公式情報',
     symptom:
       '体験版で仲間にしたモンスターを製品版に連れていきたい、体験版のプレイ特典や早期購入特典が受け取れない、PC版が起動しない場合の確認手順です。',
     conclusion:
-      '体験版のパーティとスタンバイにいるモンスター（最大8体）を製品版に引き継げます。条件は、製品版を遊ぶPCに同じアカウントで作った体験版のセーブデータがあることと、製品版のタイトル画面で「はじめから」を選ぶことです。引き継いだモンスターはレベル1・初期スキルで「預かり所」に送られます。アイテムとゴールドは引き継げません。',
+      '体験版のパーティとスタンバイにいるモンスター（最大8体）を製品版に引き継げます。条件は、製品版を遊ぶPCに同じアカウントで作った体験版のセーブデータがあることと、製品版のタイトル画面で「体験版を引き継ぐ」を選ぶことです（公式サイト）。引き継いだモンスターはレベル1・初期スキルで「預かり所」に送られます。アイテムとゴールドは引き継げません。',
     description:
-      '製品版の発売は2026年12月3日です。マスターズ版は48時間のアーリーアクセスがあり、日本時間12月2日2:00に開始予定です。無料の体験版では、最初の「カレキ地方」をクリアするまで遊べます（公式）。',
+      'Steam版の発売日は、日本の公式サイトで2026年12月4日（金）と案内されています。Steamストアの表記は12月3日です。無料の体験版では、最初の「カレキ地方」をクリアするまで遊べます（公式）。',
     causes: [
-      '製品版のタイトル画面で「つづきから」を選んでいる',
+      '製品版のタイトル画面で「体験版を引き継ぐ」以外を選んで始めている',
       '製品版を遊ぶPCに体験版のセーブデータがない（別のPC・削除済み）',
       '体験版と製品版で別のアカウントを使っている',
       'まだ「預かり所」を開放するところまで進んでいない',
@@ -631,12 +632,12 @@ export const upcomingReleaseArticles: GameArticle[] = [
       {
         label: '引き継ぎの条件',
         value:
-          '同じPCに同じアカウントの体験版セーブがある／製品版で「はじめから」を選ぶ／同じプラットフォーム間のみ',
+          '同じPCに同じアカウントの体験版セーブがある／製品版のタイトル画面で「体験版を引き継ぐ」を選ぶ／同じプラットフォーム間のみ',
       },
       {
         label: '発売日',
         value:
-          '2026年12月3日（マスターズ版のアーリーアクセスは日本時間12月2日2:00開始予定）',
+          'Steam版は2026年12月4日（金）（日本の公式サイト）。Steamストアの表記は12月3日',
       },
       {
         label: '最低動作環境',
@@ -647,7 +648,7 @@ export const upcomingReleaseArticles: GameArticle[] = [
     diagnosis: [
       {
         symptom: '体験版のモンスターが製品版にいない',
-        cause: '「はじめから」を選んでいない・預かり所が未開放',
+        cause: '「体験版を引き継ぐ」を選んでいない・預かり所が未開放',
         stepId: 'step-2',
       },
       {
@@ -681,13 +682,13 @@ export const upcomingReleaseArticles: GameArticle[] = [
       },
       {
         id: 'step-2',
-        title: '製品版のタイトル画面で「はじめから」を選ぶ',
+        title: '製品版のタイトル画面で「体験版を引き継ぐ」を選ぶ',
         summary:
-          '体験版プレイ特典を受け取るには、製品版のタイトル画面で必ず「はじめから」を選んでゲームを始めます（公式）。引き継いだモンスターは「預かり所」に送られます。',
+          '体験版のモンスターとプレイ特典を受け取るには、製品版のタイトル画面で必ず「体験版を引き継ぐ」を選びます（公式サイト）。引き継いだモンスターは「預かり所」に送られます。',
         time: '進行状況による',
         risk: 'low',
         actions: [
-          '製品版を起動し、タイトル画面で「はじめから」を選ぶ',
+          '製品版を起動し、タイトル画面で「体験版を引き継ぐ」を選ぶ',
           '「預かり所」が開放されるところまでストーリーを進める',
           '預かり所で、引き継いだモンスター（レベル1・初期スキル）をパーティに加える',
         ],
@@ -736,11 +737,11 @@ export const upcomingReleaseArticles: GameArticle[] = [
     ],
     avoid: [
       '製品版で引き継ぎを確認する前に、体験版のセーブデータを消したり、体験版をアンインストールしたりしない',
-      '製品版を「つづきから」で始めない（体験版プレイ特典は「はじめから」でのみ受け取れる）',
+      '製品版を「体験版を引き継ぐ」以外で始めない（体験版のモンスターとプレイ特典は「体験版を引き継ぐ」で受け取る）',
       'マスターズ版と単品の追加コンテンツを重複して買わない（公式の注意）',
     ],
     cautions: [
-      '発売前の情報です。体験版と製品版は一部の仕様が異なる場合があると、公式は案内しています。発売時の公式の案内もあわせて確認してください。',
+      '体験版と製品版は一部の仕様が異なる場合があると、公式は案内しています。発売後の公式のお知らせもあわせて確認してください。',
     ],
     faqs: [
       {
@@ -783,10 +784,19 @@ export const upcomingReleaseArticles: GameArticle[] = [
         label: 'Steamニュース（公式）：体験版の配信と引き継ぎ',
         url: 'https://store.steampowered.com/news/app/3681610',
       },
+      {
+        label:
+          'ドラゴンクエスト公式サイト：無料体験版（「体験版を引き継ぐ」・引き継ぎの条件・冒険の続きセット）',
+        url: 'https://www.dragonquest.jp/news/detail/4277/',
+      },
+      {
+        label: 'ドラゴンクエスト公式サイト：発売のお知らせ（Steam版は12月4日）',
+        url: 'https://www.dragonquest.jp/news/detail/4314/',
+      },
     ],
     related: [],
     metaDescription:
-      'ドラクエモンスターズ4（DQM4）体験版の引き継ぎ方法。製品版に連れていけるのはパーティとスタンバイのモンスター最大8体、タイトル画面で「はじめから」を選ぶ、同じPC・同じアカウントが条件。引き継げないもの、特典の受け取り場所、Windows 11・VRAM 6GBの動作環境まで解説。',
+      'ドラクエモンスターズ4（DQM4）体験版の引き継ぎ方法。製品版に連れていけるのはパーティとスタンバイのモンスター最大8体、タイトル画面で「体験版を引き継ぐ」を選ぶ、同じPC・同じアカウントが条件。引き継げないもの、特典の受け取り場所、Windows 11・VRAM 6GBの動作環境まで解説。',
   }),
   make({
     gameSlug: 'football-manager-27',
@@ -1318,14 +1328,14 @@ export const upcomingReleaseArticles: GameArticle[] = [
     gameSlug: 'path-of-exile-2',
     slug: 'not-launching',
     category: 'launch',
-    checkedAt: '2026-11-11',
+    checkedAt: '2026-12-04',
     seoTitle:
-      'Path of Exile 2（PoE2）正式リリースで起動しない・落ちる時の対処法｜VRAM 3GBと100GB【PC版】',
+      'Path of Exile 2（PoE2）が起動しない・落ちる時の対処法【PC版】',
     title:
       'Path of Exile 2（PoE2）正式リリース（1.0）で起動しない・落ちる・接続できない時の対処法【PC版】',
     shortTitle: '起動しない・落ちる・接続',
     targetVersion:
-      'Steam版・正式リリース（1.0）前・2026年11月11日時点の公式情報（発売前）',
+      'Steam版・正式リリース（1.0）前・2026年12月4日時点の公式情報（発売前）',
     symptom:
       '正式リリース（1.0）で起動しない、起動直後に落ちる、読み込みが長い、サーバーに接続できない場合の確認手順です。',
     conclusion:
@@ -1491,7 +1501,7 @@ export const upcomingReleaseArticles: GameArticle[] = [
     category: 'launch',
     checkedAt: '2026-11-15',
     seoTitle:
-      'Edge of Memories（エッジ・オブ・メモリーズ）が起動しない時の対処法｜動作環境と発売日【PC版】',
+      'Edge of Memoriesが起動しない時の対処法・動作環境【PC版】',
     title:
       'Edge of Memories（エッジ・オブ・メモリーズ）が起動しない・落ちる時の対処法と動作環境【PC版】',
     shortTitle: '起動しない・動作環境',
@@ -1640,7 +1650,7 @@ export const upcomingReleaseArticles: GameArticle[] = [
     category: 'save',
     checkedAt: '2026-11-14',
     seoTitle:
-      '進撃の巨人3 Steam版のセーブデータ連動特典・アーリーアクセス・特典の受け取り方【PC版】',
+      '進撃の巨人3 Steam版のセーブ連動特典とアーリーアクセス【PC版】',
     title:
       '進撃の巨人3 Steam版のセーブデータ連動特典が出ない・アーリーアクセスと特典の確認【PC版】',
     shortTitle: 'セーブ連動・特典・先行プレイ',
@@ -1798,7 +1808,7 @@ export const upcomingReleaseArticles: GameArticle[] = [
     category: 'launch',
     checkedAt: '2026-11-14',
     seoTitle:
-      'レイトン教授と蒸気の新世界 Steam版が起動しない時の確認｜Windows 11と予約特典【PC版】',
+      'レイトン教授と蒸気の新世界 Steam版が起動しない時の対処法',
     title:
       'レイトン教授と蒸気の新世界 Steam版が起動しない・予約特典が受け取れない時の確認【PC版】',
     shortTitle: '起動しない・予約特典',
@@ -2123,7 +2133,7 @@ export const upcomingReleaseArticles: GameArticle[] = [
     category: 'specs',
     checkedAt: '2026-11-23',
     seoTitle:
-      'Dawn of War IV（ドーン・オブ・ウォー4）の推奨スペック｜Windows 10で動く？125GBとメモリ16GB【PC版】',
+      'Dawn of War IVの推奨スペック｜Windows 10で動く？【PC版】',
     title:
       'Warhammer 40,000: Dawn of War IV の推奨スペックと起動しない時の確認｜Windows 10・容量125GB・メモリ16GB【PC版】',
     shortTitle: '推奨スペック・Windows 10',
@@ -2298,7 +2308,7 @@ export const upcomingReleaseArticles: GameArticle[] = [
     category: 'launch',
     checkedAt: '2026-11-23',
     seoTitle:
-      'Rayman Legends Retold（レイマン レジェンド リトールド）が起動しない時の対処法｜Ubisoftアカウント・SSD必須【PC版】',
+      'Rayman Legends Retoldが起動しない時の対処法｜Ubisoft【PC版】',
     title:
       'Rayman Legends Retold（レイマン レジェンド リトールド）が起動しない時の対処法｜Ubisoftアカウント・SSD・Intel GPUのReBar【PC版】',
     shortTitle: '起動しない・Ubisoftアカウント',
