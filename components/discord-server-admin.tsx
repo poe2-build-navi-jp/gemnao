@@ -14,6 +14,17 @@ const statusLabels: Record<string, string> = {
   closed: '募集終了',
 };
 
+function toDateInputValue(iso: string | null) {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleDateString('en-CA', { timeZone: 'Asia/Tokyo' });
+}
+
+function todayInputValue() {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tokyo' });
+}
+
 export function DiscordServerAdmin() {
   const [view, setView] = useState<ViewState>('loading');
   const [submissions, setSubmissions] = useState<
@@ -21,6 +32,7 @@ export function DiscordServerAdmin() {
   >([]);
   const [message, setMessage] = useState('');
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const mutation = useBoundedRequest();
   const [loginBusy, setLoginBusy] = useState(false);
@@ -80,8 +92,6 @@ export function DiscordServerAdmin() {
   async function login(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     if (loginRequest.current) return;
-    // React clears currentTarget when event dispatch ends. Keep the actual form
-    // before awaiting; FormData reads pasted/autofilled DOM values without state.
     const element = event.currentTarget;
     const value = new FormData(element).get('token');
     const token = typeof value === 'string' ? value.trim() : '';
@@ -151,6 +161,52 @@ export function DiscordServerAdmin() {
       setMessage('更新の完了を確認できませんでした。再読み込みして状態を確認してください。');
       return;
     }
+    await load();
+    setBusyId(null);
+  }
+
+  function setToday(event: React.SyntheticEvent<HTMLButtonElement>) {
+    const input = event.currentTarget.form?.querySelector<HTMLInputElement>(
+      '[name="lastVerifiedAt"]',
+    );
+    if (input) input.value = todayInputValue();
+  }
+
+  async function saveDetails(
+    event: React.SyntheticEvent<HTMLFormElement>,
+    id: number,
+  ) {
+    event.preventDefault();
+    if (busyId !== null || mutation.isPending()) return;
+    const form = new FormData(event.currentTarget);
+    const descriptionValue = form.get('description');
+    const description =
+      typeof descriptionValue === 'string' ? descriptionValue.trim() : '';
+    const dateValue = form.get('lastVerifiedAt');
+    const lastVerifiedAt = typeof dateValue === 'string' ? dateValue : '';
+    if (!description) {
+      setMessage('紹介文を入力してください。');
+      return;
+    }
+    setBusyId(id);
+    setMessage('');
+    const result = await mutation.send(`/api/admin/discord-servers/${id}`, {
+      method: 'PATCH',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        description,
+        lastVerifiedAt: lastVerifiedAt || null,
+      }),
+    });
+    if (!result) return;
+    const response = result.response;
+    if (!response?.ok) {
+      setBusyId(null);
+      setMessage('更新の完了を確認できませんでした。再読み込みして状態を確認してください。');
+      return;
+    }
+    setEditingId(null);
     await load();
     setBusyId(null);
   }
@@ -262,6 +318,14 @@ export function DiscordServerAdmin() {
                 <dd>{item.description}</dd>
               </div>
               <div>
+                <dt>活動確認日</dt>
+                <dd>
+                  {item.last_verified_at
+                    ? new Date(item.last_verified_at).toLocaleDateString('ja-JP')
+                    : '未確認'}
+                </dd>
+              </div>
+              <div>
                 <dt>参加条件</dt>
                 <dd>{item.requirements}</dd>
               </div>
@@ -324,7 +388,60 @@ export function DiscordServerAdmin() {
                   期限切れ
                 </button>
               </div>
-            ) : item.status === 'closed' || item.status === 'expired' ? (               <div className="admin-server-actions">                 <button                   type="button"                   disabled={busyId !== null}                   onClick={() => void update(item.id, 'approved')}                 >                   再公開する                 </button>               </div>             ) : null}
+            ) : item.status === 'closed' || item.status === 'expired' ? (
+              <div className="admin-server-actions">
+                <button
+                  type="button"
+                  disabled={busyId !== null}
+                  onClick={() => void update(item.id, 'approved')}
+                >
+                  再公開する
+                </button>
+              </div>
+            ) : null}
+            <div className="admin-server-actions">
+              <button
+                type="button"
+                disabled={busyId !== null}
+                onClick={() =>
+                  setEditingId(editingId === item.id ? null : item.id)
+                }
+              >
+                {editingId === item.id ? '編集を閉じる' : '掲載を編集'}
+              </button>
+            </div>
+            {editingId === item.id ? (
+              <form
+                className="admin-server-edit"
+                onSubmit={(event) => void saveDetails(event, item.id)}
+              >
+                <label>
+                  紹介文
+                  <textarea
+                    name="description"
+                    rows={6}
+                    required
+                    defaultValue={item.description}
+                  />
+                </label>
+                <label>
+                  活動確認日
+                  <input
+                    type="date"
+                    name="lastVerifiedAt"
+                    defaultValue={toDateInputValue(item.last_verified_at)}
+                  />
+                </label>
+                <div className="admin-server-actions">
+                  <button type="button" onClick={setToday}>
+                    今日にする
+                  </button>
+                  <button type="submit" disabled={busyId !== null}>
+                    保存する
+                  </button>
+                </div>
+              </form>
+            ) : null}
           </article>
         ))
       ) : (
