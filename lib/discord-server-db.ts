@@ -251,3 +251,20 @@ export async function updateDiscordServerStatus(
     .run();
   return result.meta.changes > 0;
 }
+
+export async function updateDiscordServerDetails(
+  id: number,
+  input: { description: string; lastVerifiedAt: string | null },
+) {
+  await ensureSchema();
+  const now = new Date().toISOString();
+  const result = await database()
+    .prepare(
+      `UPDATE discord_server_submissions
+       SET description = ?, last_verified_at = ?, updated_at = ?
+       WHERE id = ?`,
+    )
+    .bind(input.description, input.lastVerifiedAt, now, id)
+    .run();
+  return result.meta.changes > 0;
+}
